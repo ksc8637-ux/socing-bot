@@ -6,30 +6,12 @@ on:
   workflow_dispatch:
 
 jobs:
-  send-socing-report:
+  send:
     runs-on: ubuntu-latest
     steps:
-      - name: send telegram message
-        env:
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          CHAT_ID: ${{ secrets.CHAT_ID }}
+      - name: send
         run: |
-          MESSAGE="[소싱 리포트] 매일 오전 8시
-
-[추천 상품 TOP 3]
-
-1. 감성 실링왁스 선물세트
-   원가 3000원 / 판매가 18000원 / 마진 60%
-
-2. 반려동물 자동급수기
-   원가 4000원 / 판매가 22000원 / 마진 55%
-
-3. 주방 실리콘 정리함
-   원가 3500원 / 판매가 15000원 / 마진 50%
-
-오늘도 좋은 하루 되세요!"
-
           curl -s -X POST \
-            "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
-            -d chat_id="${CHAT_ID}" \
-            -d text="${MESSAGE}"
+            "https://api.telegram.org/bot${{ secrets.BOT_TOKEN }}/sendMessage" \
+            -d chat_id="${{ secrets.CHAT_ID }}" \
+            -d text="socing report - top 3 items today"
